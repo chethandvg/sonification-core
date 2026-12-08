@@ -1,6 +1,6 @@
 {
   "name": "@chethandvg/sonification-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turns measured rhythms into sound that keeps their ratios: a mapping grammar, audification and sonification manifests, in Rust, Python and WebAssembly.",
   "license": "Apache-2.0",
   "author": "Chethan Dandebala Venkatarama",
@@ -11,9 +11,36 @@
     "directory": "bindings/wasm"
   },
   "keywords": ["sonification", "audification", "auditory-display", "rust", "webassembly"],
-  "private": true,
+  "main": "./pkg/node/sonification_core_wasm.js",
+  "types": "./pkg/node/sonification_core_wasm.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./pkg/node/sonification_core_wasm.d.ts",
+        "default": "./pkg/node/sonification_core_wasm.js"
+      },
+      "default": {
+        "types": "./pkg/web/sonification_core_wasm.d.ts",
+        "default": "./pkg/web/sonification_core_wasm.js"
+      }
+    },
+    "./node": {
+      "types": "./pkg/node/sonification_core_wasm.d.ts",
+      "default": "./pkg/node/sonification_core_wasm.js"
+    },
+    "./web": {
+      "types": "./pkg/web/sonification_core_wasm.d.ts",
+      "default": "./pkg/web/sonification_core_wasm.js"
+    },
+    "./pkg/*": "./pkg/*",
+    "./package.json": "./package.json"
+  },
+  "files": ["pkg/node/", "pkg/web/", "LICENSE", "NOTICE"],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target nodejs --out-dir pkg/node target/wasm32-unknown-unknown/release/sonification_core_wasm.wasm && wasm-bindgen --target web --out-dir pkg/web target/wasm32-unknown-unknown/release/sonification_core_wasm.wasm",
+    "build": "cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target nodejs --out-dir pkg/node target/wasm32-unknown-unknown/release/sonification_core_wasm.wasm && wasm-bindgen --target web --out-dir pkg/web target/wasm32-unknown-unknown/release/sonification_core_wasm.wasm && node -e \"require('fs').writeFileSync('pkg/web/package.json', JSON.stringify({ type: 'module' }) + '\\n')\"",
     "test": "node --test \"tests/*.test.mjs\""
   },
   "devDependencies": {

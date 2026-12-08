@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "sonification-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turns measured rhythms into sound that keeps their ratios: a mapping grammar, audification and sonification manifests, in Rust, Python and WebAssembly."
 readme = "README.md"
 license = "Apache-2.0"
@@ -15,7 +15,7 @@ keywords = ["sonification", "audification", "auditory-display", "rust", "webasse
 classifiers = [
   "Programming Language :: Rust",
   "Programming Language :: Python :: 3",
-  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Multimedia :: Sound/Audio",
 ]
 
 [project.optional-dependencies]

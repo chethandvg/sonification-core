@@ -6,6 +6,9 @@
 [![Proofs](https://github.com/chethandvg/sonification-core/actions/workflows/proofs.yml/badge.svg)](https://github.com/chethandvg/sonification-core/actions/workflows/proofs.yml)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24046014.svg)](https://doi.org/10.5281/zenodo.24046014)
+[![crates.io](https://img.shields.io/crates/v/sonification-core)](https://crates.io/crates/sonification-core)
+[![PyPI](https://img.shields.io/pypi/v/sonification-core)](https://pypi.org/project/sonification-core/)
+[![npm](https://img.shields.io/npm/v/@chethandvg/sonification-core)](https://www.npmjs.com/package/@chethandvg/sonification-core)
 
 Part of **[Frequencies of Life](https://chethandvg.github.io/frequencies-of-life/)**, open code for the rhythms of life in which every claim says how it is known: proved, verified, tested, referenced or assumed.
 
@@ -54,7 +57,7 @@ The examples below sonify two measured beat rates of human sperm flagella, 10 Hz
 
 ```toml
 [dependencies]
-sonification-core = { git = "https://github.com/chethandvg/sonification-core", tag = "v0.1.0" }
+sonification-core = "0.1.1"
 ```
 
 ```rust
@@ -104,10 +107,10 @@ assert!(report.pass && report.wav_reproduces == Some(true));
 assert_eq!(report.matched[1].recovered_real_s, 0.0);
 ```
 
-**Python** (builds the Rust core with maturin; mappings and manifests are plain dicts, signals are numpy arrays)
+**Python** (wheels for the usual Linux, macOS and Windows platforms, listed in [bindings/python](bindings/python); mappings and manifests are plain dicts, signals are numpy arrays)
 
 ```bash
-pip install "git+https://github.com/chethandvg/sonification-core@v0.1.0#subdirectory=bindings/python"
+pip install sonification-core
 ```
 
 ```python
@@ -147,10 +150,14 @@ sc.heard_hz(600.0, 60000.0)  # 100.0: a 10-minute rhythm audified 60 000 times f
 sc.audify([0.0, 0.0, 0.0], 1.0, 2.0)  # ValueError: values must be a series that varies (...)
 ```
 
-**JavaScript / WebAssembly** (build steps in [bindings/wasm](bindings/wasm))
+**JavaScript / WebAssembly** (the browser build is shown; in Node, `require("@chethandvg/sonification-core")` gives the same functions and needs no `init()`; more in [bindings/wasm](bindings/wasm))
+
+```bash
+npm install @chethandvg/sonification-core
+```
 
 ```js
-import init, { write_manifest, verify_wav } from "./pkg/web/sonification_core_wasm.js";
+import init, { write_manifest, verify_wav } from "@chethandvg/sonification-core/web";
 
 await init();
 // info and series as in the Python example; typed arrays inside them are fine.

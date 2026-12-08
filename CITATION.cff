@@ -12,8 +12,8 @@ repository-code: "https://github.com/chethandvg/sonification-core"
 url: "https://chethandvg.github.io/frequencies-of-life/repos/sonification-core/"
 license: Apache-2.0
 doi: 10.5281/zenodo.24046014
-version: 0.1.0
-date-released: "2026-11-08"
+version: 0.1.1
+date-released: "2026-12-08"
 keywords:
   - sonification
   - audification
